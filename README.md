@@ -1,14 +1,18 @@
 # Kieran Sweeney
 
-I build [Cred](https://cred.ninja/?utm_source=github&utm_medium=profile), an open-source OAuth credential broker for AI agents. I'm based in the Washington, DC area.
+I build [Cred](https://cred.ninja/?utm_source=github&utm_medium=profile), open-source, self-hosted credential delegation for AI agents. I'm based in the Washington, DC area.
 
 ## Cred
 
-When an agent needs to use someone's GitHub, Slack, or Google Calendar, Cred checks the agent's identity and the permissions it was granted. The agent gets a short-lived access token or makes requests through the broker. Refresh tokens stay in the encrypted vault. For example, an agent with `github.read` can read from GitHub, and the broker blocks writes.
+**Let AI agents use your accounts without handing them the keys.**
 
-- [Try the sandbox](https://cred.ninja/sandbox?utm_source=github&utm_medium=profile) with mock data in your browser.
-- [Run Cred locally](https://github.com/cred-ninja/sdk#quickstart) with `npx @credninja/create-app my-cred-server`.
-- [Explore the SDK](https://github.com/cred-ninja/sdk) for the TypeScript and Python packages, the self-hosted broker, and MCP and agent framework integrations.
+Connect an account once and decide what each agent can do. In brokered mode, Cred keeps the provider credentials in an encrypted vault and issues a short-lived Delegation Token bound to the agent's key. Cred checks each request against the grant before calling the service.
+
+For example, an agent with permission to read Gmail can list your inbox. If it tries to forward a message, Cred blocks the request and logs the refusal.
+
+- [See how Cred works](https://cred.ninja/how-it-works/)
+- [Read the docs](https://cred.ninja/docs/)
+- [Try the self-hosted quickstart](https://github.com/cred-ninja/sdk#quickstart) with `npx @credninja/create-app my-cred-server`. The SDK is licensed under Apache 2.0.
 
 I participate in the IETF WIMSE and OAuth working groups and author [Credential Delegation Protocol for AI Agents in Multi-System Environments](https://datatracker.ietf.org/doc/draft-sweeney-wimse-credential-delegation/), an individual Internet-Draft.
 
